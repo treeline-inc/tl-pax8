@@ -31,16 +31,6 @@ class TokenResponse(BaseModel):
     token_type: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["access_token", "expires_in", "token_type"]
 
-    @field_validator('expires_in')
-    def expires_in_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set([86400]):
-            raise ValueError("must be one of enum values (86400)")
-        return value
-
     @field_validator('token_type')
     def token_type_validate_enum(cls, value):
         """Validates the enum"""
